@@ -1,4 +1,4 @@
-Welcome to the PowershellHarjoituksia wiki!
+# Käyttäjien massaluonti CSV-tiedostosta
 
 ```powershell
 # Skripti, jolla luodaan käyttäjätilit CSV-tiedostosta
@@ -12,6 +12,7 @@ $UserData | Out-GridView
 
 $UserData | New-ADUser -AccountPassword $Password -Enabled 1
 ```
+# Käyttäjien lisääminen ryhmään CSV-tiedostosta
 
 ```powershell
 # Luodaan uusi ryhmä projektille
@@ -40,6 +41,8 @@ foreach($Jäsen in $JäsenLista)
 }
 
 ```
+
+# Käyttäjien poistaminen CSV-tiedoston perusteella
 
 ```powershell
 # Poistetaan AD:n käyttäjätilejä CSV-tiedoston perusteella

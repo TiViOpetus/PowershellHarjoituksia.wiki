@@ -1,6 +1,6 @@
 # Käyttäjien massaluonti CSV-tiedostosta
 
-<img width="1352" height="296" alt="image" src="https://github.com/user-attachments/assets/6fe6e7da-12ac-439f-95a5-a073275d16fd" />
+<img alt="image" src="https://github.com/user-attachments/assets/6fe6e7da-12ac-439f-95a5-a073275d16fd" />
 
 
 ```powershell

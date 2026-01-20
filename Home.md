@@ -17,6 +17,9 @@ $UserData | New-ADUser -AccountPassword $Password -Enabled 1
 ```
 # Käyttäjien lisääminen ryhmään CSV-tiedostosta
 
+<img alt="image" src="https://github.com/user-attachments/assets/19ff180d-bbee-4ec7-9a99-59ab5645b99f" />
+
+
 ```powershell
 # Luodaan uusi ryhmä projektille
 

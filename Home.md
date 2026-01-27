@@ -1,6 +1,6 @@
 # Käyttäjien massaluonti CSV-tiedostosta
 
-AD-käyttäjiä on helppo lisätä Excel-tiedostojen perusteella. Henkilötietoja sisältävään Excel-tiedostoon lisätään PowerShell:n vaatimat otsikot. Etunimi on GivenName ja  sukunimi on SurName skripteissä, First name ja Last Name graafisessa käyttöliittymässä. Taulukon sarakkeiden järjestyksellä ei ole väliä. Excel-taulukko tallennetaan CSV-muodossa. Suomalaisessa CSV-tiedostossa erotimerkkinä sarakkeiden välissä on puolipiste `;`.
+AD-käyttäjiä on helppo lisätä Excel-tiedostojen perusteella. Henkilötietoja sisältävään Excel-tiedostoon lisätään PowerShell:n vaatimat otsikot. Etunimi on GivenName ja  sukunimi on Surname skripteissä, First name ja Last Name graafisessa käyttöliittymässä. Taulukon sarakkeiden järjestyksellä ei ole väliä. Excel-taulukko tallennetaan CSV-muodossa. Suomalaisessa CSV-tiedostossa erotimerkkinä sarakkeiden välissä on puolipiste `;`.
 
 <img alt="image" src="https://github.com/user-attachments/assets/6fe6e7da-12ac-439f-95a5-a073275d16fd" />
 

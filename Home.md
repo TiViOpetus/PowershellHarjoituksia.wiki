@@ -8,13 +8,17 @@ AD-käyttäjiä on helppo lisätä Excel-tiedostojen perusteella. Henkilötietoj
 ```powershell
 # Skripti, jolla luodaan käyttäjätilit CSV-tiedostosta
 
+# Powershell vaatii salasanan salakirjoitetussa muodossa
 $Password = ConvertTo-SecureString "Q2werty7" -AsPlainText -Force
 
+# Luetaan CSV-tiedoston sisältö muuttujaan
 $UserData = Import-Csv -Path "C:\Users\Administrator\Documents\NewUsers.csv" `
 -Delimiter ";" -Encoding Default
 
+# Näytetään käyttäjätiedot taulukkona
 $UserData | Out-GridView
 
+# Tehdään käyttäjän lisääminen ja aktivoidaan käyttäjätili
 $UserData | New-ADUser -AccountPassword $Password -Enabled 1
 ```
 # Käyttäjien lisääminen ryhmään CSV-tiedostosta

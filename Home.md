@@ -22,6 +22,7 @@ $UserData | Out-GridView
 $UserData | New-ADUser -AccountPassword $Password -Enabled 1
 ```
 # Käyttäjien lisääminen ryhmään CSV-tiedostosta
+Käyttäjän lisääminen olemassa olevaan käyttäjäryhmään on helppo toteuttaa käyttjän ns. Pre Windows 2000 -käyttäjätunnuksen (NetBIOS-tunnuksen) perusteella. Tunnukset tallennetaan yhden sarakkeen Excel-taulukkoon. Sarakkeen otsikoksi annetaan vastaava Powershell-termi `SamAccountName`. Taulukko tallennetaan CSV-muodossa.
 
 <img alt="image" src="https://github.com/user-attachments/assets/19ff180d-bbee-4ec7-9a99-59ab5645b99f" />
 

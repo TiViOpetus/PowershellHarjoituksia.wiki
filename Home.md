@@ -57,6 +57,8 @@ foreach($Jäsen in $JäsenLista)
 
 # Käyttäjien poistaminen CSV-tiedoston perusteella
 
+Käyttäjiä voi massapoistaa Excel-tiedoston avulla. Siihen luodaan sarake `SamAccountName`, joka pitää sisällään käyttäjien NetBIOS-nimet eli pre Windows 2000 -käyttäjätunnukset. Taulukko tallennetaan CSV-muotoon.
+
 <img alt="image" src="https://github.com/user-attachments/assets/1c965871-a695-4478-8598-3e4d8975df34" />
 
 

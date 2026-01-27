@@ -2,6 +2,15 @@
 
 AD-käyttäjiä on helppo lisätä Excel-tiedostojen perusteella. Henkilötietoja sisältävään Excel-tiedostoon lisätään PowerShell:n vaatimat otsikot. Etunimi on GivenName ja  sukunimi on Surname skripteissä, First name ja Last Name graafisessa käyttöliittymässä. Taulukon sarakkeiden järjestyksellä ei ole väliä. Excel-taulukko tallennetaan CSV-muodossa. Suomalaisessa CSV-tiedostossa erotimerkkinä sarakkeiden välissä on puolipiste `;`.
 
+>[!TIP]
+> `Name`- ja `UserPrincipalName`-sarakkeiden arvot voi (ja kannattaakin, turhien virheiden välttämiseksi) generoida Excelin funktiolla.
+>
+> Esimerkkitaulussa `C2`-soluun on syötetty kaava `=A2 & " " & B2` ja kopioitu solu koko sarakkeen mitalle. `E2`-solussa taas olisi kaava `=D2 & "@net2.intra"`
+>
+> Myös `SamAccountName` voidaan luoda funktiolla tietyin varauksin. Esimerkiksi seuraava funktio muuttaisi nimen pienaakkosiksi ja poistaisi tarkkeet å-, ä- ja ö-merkeistä. Toki tosielämässä isosta joukosta nimiä löytyy usein muitakin tarkemerkkejä! Myöskään maksimipituuden yli meneviä nimiä funktio ei lyhennä. Näiden osalta voi käyttää esim. Excelin suodatustoimintoa virheellisten käyttäjätunnusten korostamiseen, jotta ne voi korjata käsin.
+>
+> `=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(LOWER(A2 & "." & B2);"ö";"o");"ä";"a");"å";"a")`
+
 <img alt="image" src="https://github.com/user-attachments/assets/6fe6e7da-12ac-439f-95a5-a073275d16fd" />
 
 

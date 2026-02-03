@@ -88,6 +88,8 @@ foreach($Henkilö in $Henkilölista)
 ```
 
 # Ryhmien ja niiden jäsenten dokumentointi
+Ryhmien ja niiden jäsenten dokumentointi vaatii kaksi sisäkkäistä `forEach`-silmukkaa. Ulommassa silmukassa haetaan ryhmät AD:sta ja sisemmässä luetaan kunkin ryhmän jäsenen tiedot. Ryhmän ja jäsenen nimitiedot tallennetaan uuteen objektiin. Objekti lisätään vektoriin. Lopuksi vektori putkitetaan CSV-tiedoston luontikomennolle.
+
 
 ```powershell
 # Skripti AD:n ryhmien ja niiden jäsenten dokumentointiin
@@ -99,7 +101,7 @@ $CsvTiedosto = Read-Host "Anna tiedoston nimi ja polku"
 # Tallennetaan ryhmät muuttujaan
 $Ryhmät = Get-ADGroup -Filter *
 
-# Luodaan vektorimuuttuja, johon tulokset sijoitetaan
+# Luodaan tyhjä vektorimuuttuja, johon tulokset sijoitetaan
 $Tulokset = @()
 
 # Otetaan ryhmät yksitellen käsittelyyn silmukassa
@@ -108,17 +110,24 @@ forEach($Ryhmä in $Ryhmät)
     # Tallennetaan ryhmän jäsenet muuttujaan
     $Jäsenet = Get-ADGroupMember -Identity $Ryhmä.SamAccountName
     Write-Host "Haetaan jäsentiedot ryhmästä $Ryhmä"
+
     # Luodaan silmukka, jossa käsitellään jäsenet yksitellen
     forEach($Jäsen in $Jäsenet)
     {
+        # Luodaan uusi PowerShell objekti tiedon tallentamiseksi
         $Tulos = New-Object -TypeName PSObject
+
+        # Lisätään objektiin ominaisuuksina ryhmän ja jäsenen nimitiedot
         $Tulos | Add-Member -MemberType NoteProperty -Name Ryhmä -Value $Ryhmä.SamAccountName
         $Tulos | Add-Member -MemberType NoteProperty -Name Nimi -Value $Jäsen.name
         $Tulos | Add-Member -MemberType NoteProperty -Name Tunnus -Value $Jäsen.SamAccountName
+
+        # Lisätään objekti vektoriin
         $Tulokset = $Tulokset + $Tulos 
     }
 }
 
+# Putkitetaan vektori CSV-tiedostoon ja ilmoitetaan, kun kaikki on valmista
 $Tulokset | Export-Csv -Path $CsvTiedosto -Delimiter ";" -Encoding Unicode
 Write-Host "Ryhmät ja niiden jäsenet tallennettu tiedostoon $CsvTiedosto"
 

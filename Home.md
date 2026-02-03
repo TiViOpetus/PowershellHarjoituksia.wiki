@@ -132,3 +132,56 @@ $Tulokset | Export-Csv -Path $CsvTiedosto -Delimiter ";" -Encoding Unicode
 Write-Host "Ryhmät ja niiden jäsenet tallennettu tiedostoon $CsvTiedosto"
 
 ```
+
+Silloin, kun PowerShell versio on suurempi kuin 5, edellisen skriptin voi tehdä käyttämällä luokkia (class) ja olioita (object). Luokka on malli, jonka mukaan muodostetaan uusia objekteja. Objektilla on ominaisuuksia, joiden tietotyyppi määritellään luokassa. Esimerkin olioiden ominaisuudet ovat tekstiä eli ns. merkkijonoja (string).
+
+```powershell
+# Skripti AD:n ryhmien ja niiden jäsenten dokumentointiin parannettu versio
+# =========================================================================
+
+# Määritellään luokka ryhmiä ja niiden jäseniä varten
+# ---------------------------------------------------
+
+class GroupAndUserData
+{
+    [String]$GroupName
+    [String]$UserName 
+    [String]$UserSamAccountName 
+}
+
+
+# Kysytään käyttäjältä, mihin tiedot tallennetaan
+$CsvTiedosto = "C:\Users\Administrator\Documents\ADGroupsAndMembers2.csv"
+
+# Tallennetaan ryhmät muuttujaan
+$Ryhmät = Get-ADGroup -Filter *
+
+# Luodaan vektorimuuttuja, johon tulokset sijoitetaan
+$Oliovektori = @()
+
+# Otetaan ryhmät yksitellen käsittelyyn silmukassa
+forEach($Ryhmä in $Ryhmät)
+{
+    # Tallennetaan ryhmän jäsenet muuttujaan
+    $Jäsenet = Get-ADGroupMember -Identity $Ryhmä.SamAccountName
+    
+    # Luodaan silmukka, jossa käsitellään jäsenet yksitellen
+    forEach($Jäsen in $Jäsenet)
+    {
+        # Luodaan luokasta GroupAndUserData uusi olio
+        $Olio = [GroupAndUserData]::new()
+
+        # Annetaan olion ominaisuuksille arvot
+        $olio.GroupName = $Ryhmä.SamAccountName
+        $olio.UserName = $Jäsen.name
+        $olio.UserSamAccountName = $Jäsen.SamAccountName
+
+        # Lisätään olio vektoriin
+        $Oliovektori = $Oliovektori + $Olio 
+    }
+}
+
+# Tallenetaan oliovektori CSV-tiedostoksi
+$Oliovektori | Export-Csv -Path $CsvTiedosto -Delimiter ";" -Encoding Unicode
+
+```

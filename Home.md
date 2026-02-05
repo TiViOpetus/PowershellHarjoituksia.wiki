@@ -172,9 +172,9 @@ forEach($Ryhmä in $Ryhmät)
         $Olio = [GroupAndUserData]::new()
 
         # Annetaan olion ominaisuuksille arvot
-        $olio.GroupName = $Ryhmä.SamAccountName
-        $olio.UserName = $Jäsen.name
-        $olio.UserSamAccountName = $Jäsen.SamAccountName
+        $Olio.GroupName = $Ryhmä.SamAccountName
+        $Olio.UserName = $Jäsen.name
+        $Olio.UserSamAccountName = $Jäsen.SamAccountName
 
         # Lisätään olio vektoriin
         $Oliovektori = $Oliovektori + $Olio 
